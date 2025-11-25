@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ECommerce.Domin.Enities.ProductModule
 {
-    public class ProductBrand : BaseEnitity<int>
+    public class ProductBrand : BaseEntity<int>
     {
         public string Name { get; set; } = null!;
     }

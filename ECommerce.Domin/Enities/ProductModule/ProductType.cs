@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace ECommerce.Domin.Enities.ProductModule
 {
     
-    public class ProductType : BaseEnitity<int>
+    public class ProductType : BaseEntity<int>
     {
         public string Name { get; set; } = null!;
     }
