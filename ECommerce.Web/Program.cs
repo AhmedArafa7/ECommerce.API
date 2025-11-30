@@ -8,6 +8,7 @@ using ECommerce.Services;
 using ECommerce.Services.MappingProfiles;
 using ECommerce.Web.Extensions;
 using Microsoft.EntityFrameworkCore;
+using StackExchange.Redis;
 using System.Threading.Tasks;
 
 namespace ECommerce.Web
@@ -33,8 +34,17 @@ namespace ECommerce.Web
 
             builder.Services.AddScoped<IDataInitilizer, DataInitizer>();
             builder.Services.AddAutoMapper(X => X.AddProfile<ProductProfile>());
+            builder.Services.AddAutoMapper(X => X.AddProfile<BasketProfile>());
             builder.Services.AddScoped<IUnitOfWork , UnitOfWork>();
             builder.Services.AddScoped<IProductService, ProductService>();
+
+            builder.Services.AddSingleton<IConnectionMultiplexer>(o =>
+            {
+                return ConnectionMultiplexer.Connect(builder.Configuration.GetConnectionString("RedisConnection")!);
+            });
+
+            builder.Services.AddScoped<IBasketRepository, BasketRepository>();
+            builder.Services.AddScoped<IBasketService, IBasketService>();
 
             var app = builder.Build();
 
