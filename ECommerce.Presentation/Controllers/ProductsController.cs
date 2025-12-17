@@ -1,4 +1,5 @@
-﻿using ECommerce.ServiceAbstraction;
+﻿using ECommerce.Presentation.Attributes;
+using ECommerce.ServiceAbstraction;
 using ECommerce.Shared;
 using ECommerce.Shared.DTOS.ProductDtos;
 using Microsoft.AspNetCore.Mvc;
@@ -11,7 +12,7 @@ using System.Threading.Tasks;
 namespace ECommerce.Presentation.Controllers
 {
     [ApiController]
-    [Route("api/[con]")]
+    [Route("api/[controller]")]
     public class ProductsController : ControllerBase
     {
         private readonly IProductService _productService;
@@ -24,7 +25,8 @@ namespace ECommerce.Presentation.Controllers
         #region Get all Products
 
         [HttpGet]
-        // BaseUrl/api/Products
+        [RedisCache]
+        // BaseUrl/api/Products/
         public async Task<ActionResult<PaginatedResult<ProductDTO>>> GetAll([FromQuery]ProductQueryParams QueryParams)
         {
             var Products = await _productService.GetAllProductsAsync(QueryParams);
@@ -45,7 +47,7 @@ namespace ECommerce.Presentation.Controllers
 
         #region Get all Brands
 
-        [HttpGet]
+        [HttpGet("brands")]
         // BaseUrl/api/Products/brands
         public async Task<ActionResult<IEnumerable<ProductDTO>>> GetAllBrands()
         {
@@ -56,7 +58,7 @@ namespace ECommerce.Presentation.Controllers
 
         #region Get all Types
 
-        [HttpGet]
+        [HttpGet("types")]
         // BaseUrl/api/Products/types
         public async Task<ActionResult<IEnumerable<ProductDTO>>> GetAllTypes()
         {

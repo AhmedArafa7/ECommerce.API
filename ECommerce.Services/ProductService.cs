@@ -2,6 +2,7 @@
 using ECommerce.Domin.Contracts;
 using ECommerce.Domin.Enities.ProductModule;
 using ECommerce.ServiceAbstraction;
+using ECommerce.Services.Exceptions;
 using ECommerce.Services.Specification;
 using ECommerce.Shared;
 using ECommerce.Shared.DTOS.ProductDtos;
@@ -50,7 +51,9 @@ namespace ECommerce.Services
         public async Task<ProductDTO> GetProductByIdAsync(int id)
         {
             var Spac = new ProductWithBrandAndTypeSpecification(id);
-            var Product = await _unitOfWork.GetRepository<Product, int>().GetAllAsync(Spac);
+            var Product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(Spac);
+            if (Product is null)
+                throw new ProductNotFoundException(id);
             return _mapper.Map<ProductDTO>(Product);
         }
     }

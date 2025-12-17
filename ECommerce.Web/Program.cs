@@ -6,10 +6,15 @@ using ECommerce.Persistence.Repositories;
 using ECommerce.ServiceAbstraction;
 using ECommerce.Services;
 using ECommerce.Services.MappingProfiles;
+using ECommerce.Web.CustomMiddleWares;
 using ECommerce.Web.Extensions;
+using ECommerce.Web.Factories;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using StackExchange.Redis;
 using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace ECommerce.Web
 {
@@ -44,7 +49,13 @@ namespace ECommerce.Web
             });
 
             builder.Services.AddScoped<IBasketRepository, BasketRepository>();
-            builder.Services.AddScoped<IBasketService, IBasketService>();
+            builder.Services.AddScoped<IBasketService, BasketService>();
+            builder.Services.AddScoped<ICacheRepository, CacheRepository>();
+
+            builder.Services.Configure<ApiBehaviorOptions>(options =>
+            {
+                options.InvalidModelStateResponseFactory = ApiResponseFactory.GenerateApiValidationResponse;
+            });
 
             var app = builder.Build();
 
@@ -55,7 +66,10 @@ namespace ECommerce.Web
 
             #endregion
 
-            // Configure the HTTP request pipeline.
+            // Configure the HTTP request pipeline. == Middlewares
+            // Exceptions Here
+            app.UseMiddleware<ExceptionHandlerMiddleWare>();
+
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();

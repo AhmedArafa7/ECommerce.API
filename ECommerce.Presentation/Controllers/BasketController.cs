@@ -21,7 +21,7 @@ namespace ECommerce.Presentation.Controllers
         }
 
         #region Get Basket by id
-        [HttpGet]
+        [HttpGet("{id}")]
         public async Task<ActionResult<BasketDTO>> GetBasket(string id)
         {
             var Basket = await _basketService.GetBasketAsync(id);

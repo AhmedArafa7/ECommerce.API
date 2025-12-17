@@ -2,6 +2,7 @@
 using ECommerce.Domin.Contracts;
 using ECommerce.Domin.Enities.BasketModule;
 using ECommerce.ServiceAbstraction;
+using ECommerce.Services.Exceptions;
 using ECommerce.Shared.DTOS.BasketDtos;
 using System;
 using System.Collections.Generic;
@@ -11,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace ECommerce.Services
 {
-    internal class BasketService : IBasketService
+    public class BasketService : IBasketService
     {
         private readonly IBasketRepository _basketRepository;
         private readonly IMapper _mapper;
@@ -36,6 +37,8 @@ namespace ECommerce.Services
         public async Task<BasketDTO> GetBasketAsync(string id)
         {
             var Basket = await _basketRepository.GetBasketAsync(id);
+            if (Basket is null)
+                throw new BasketNotFoundException(id);
             return _mapper.Map<BasketDTO>(Basket);
         }
     }
